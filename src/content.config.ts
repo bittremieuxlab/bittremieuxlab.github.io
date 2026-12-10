@@ -67,6 +67,8 @@ const research = defineCollection({
     name: z.string(),
     description: z.string(),
     tags: z.array(tags).default([]),
+    order: z.number().int().optional(),
+    selected_tools: z.array(z.string()).default([]),
   }),
 });
 

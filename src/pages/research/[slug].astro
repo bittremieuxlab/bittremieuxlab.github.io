@@ -1,6 +1,13 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import PublicationList from '../../components/PublicationList.tsx';
+import SoftwareToolCards from '../../components/SoftwareToolCards.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSelectedPublications } from '../../scripts/bibtex';
+
+interface Props {
+  research: CollectionEntry<'research'>;
+}
 
 export async function getStaticPaths() {
   const research = await getCollection('research');
@@ -11,8 +18,30 @@ export async function getStaticPaths() {
 }
 
 const { research } = Astro.props;
-const { Content } = await render(research);
-const { name, description, tags } = research.data;
+const { name, description, tags, selected_tools } = research.data;
+
+// Keep Astro's rendered Markdown and interleave a list at each citation marker.
+const parts = research.rendered?.html.split(/<!--\s*selected_publications:([^\r\n]*?)-->/g);
+const citationGroups = parts
+  ?.filter((_, index) => index % 2 === 1)
+  .map((keys) => keys.trim().split(/\s+/).filter(Boolean));
+const publications = getSelectedPublications(citationGroups?.flat());
+
+const sections =
+  parts && citationGroups?.length
+    ? await Promise.all(
+        parts
+          .filter((_, index) => index % 2 === 0)
+          .map(async (html, index) => {
+            const { Content } = await render({
+              ...research,
+              rendered: { ...research.rendered, html },
+            });
+            const keys = citationGroups[index];
+            return { Content, highlights: publications.filter(({ id }) => keys?.includes(id)) };
+          })
+      )
+    : [{ Content: (await render(research)).Content, highlights: [] }];
 ---
 
 <BaseLayout pageTitle={name}>
@@ -28,5 +57,31 @@ const { name, description, tags } = research.data;
       </div>
     )
   }
-  <Content />
+  {
+    sections.map(({ Content, highlights }, index) => (
+      <>
+        <Content />
+        {highlights.length > 0 && (
+          <div class="mt-3 mb-4">
+            <p class="h5">Highlighted publications</p>
+            <PublicationList
+              publications={highlights}
+              showFilters={false}
+              groupByYear={false}
+              pageLinks
+              idPrefix={`highlights-${index + 1}-`}
+              client:load
+            />
+          </div>
+        )}
+      </>
+    ))
+  }
+  {
+    selected_tools.length > 0 && (
+      <section class="mt-4 mb-5">
+        <SoftwareToolCards selectedTools={selected_tools} sectionTitle="Related tools" />
+      </section>
+    )
+  }
 </BaseLayout>

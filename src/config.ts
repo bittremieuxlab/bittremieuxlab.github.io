@@ -16,9 +16,9 @@ export const SITE = {
   //   email: , // Contact email for Join Us page
 
   // Home page
-  heroTitle: 'Bioinformatics Research',
+  heroTitle: 'Decoding the molecular complexity of life',
   heroSubtitle:
-    'We develop algorithms and software tools to advance the analysis of mass spectrometry data for proteomics and metabolomics.',
+    'We develop AI and computational mass spectrometry methods to drive biological discovery in proteomics and metabolomics.',
 };
 
 export const navLinks = [

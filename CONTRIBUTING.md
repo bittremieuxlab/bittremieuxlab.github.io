@@ -70,6 +70,9 @@ To show publications on a person's page, add the citation key to their `selected
 
 1. Copy `templates/research.md` to `src/content/research/short-name.md`
 2. Fill in `name`, `description`, `tags`, and optionally further content below the frontmatter.
+3. To highlight publications after a subsection, add a comment on its own line with the BibTeX citation keys separated by spaces, for example `<!-- selected_publications: Yilmaz2024 Straub2025a -->`.
+4. To show related tools at the bottom, add `selected_tools` to the frontmatter with IDs from `src/components/SoftwareToolCards.astro`, for example `selected_tools: ['ann-solo', 'casanovo']`.
+5. To set the card order on the Research overview, add an integer `order` to the frontmatter. Lower values appear first. Ties are sorted alphabetically, and topics without an `order` appear alphabetically at the end.
 
 ### Adding a position
 

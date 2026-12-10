@@ -96,7 +96,7 @@ To show publications on a person's page, add the citation key to their `selected
 Before opening a PR, verify your changes build correctly:
 
 ```bash
-npm install           # only needed once
+npm ci                # after cloning, and whenever package-lock.json changes
 npm run format        # auto-fix formatting
 npm run lint          # check for code issues
 npm run build         # full build (catches schema errors, broken imports)

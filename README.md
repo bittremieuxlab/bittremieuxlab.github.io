@@ -8,10 +8,10 @@ See [CONTRIBUTING](CONTRIBUTING.md).
 
 ## Getting Started
 
-**Requirements:** Node.js >= 22.12.0
+**Requirements:** Node.js >= 22.23.4
 
 ```bash
-npm install            # Install dependencies
+npm ci                 # Clean install of the exact versions in package-lock.json
 npm run dev            # Dev server at localhost:4321
 npm run build          # Production build (includes Pagefind search indexing)
 npm run preview        # Preview production build locally

@@ -83,7 +83,7 @@ Bootstrap 5 + custom SCSS in `src/styles/`. Bootstrap Icons for iconography. Lig
 - **ESLint 9 flat config** — TypeScript + React (Preact) + jsx-a11y rules
 - **Prettier** — semicolons, single quotes, trailing commas (es5), 100 char width, 2-space indent
 - Profile photos go in `src/assets/profile-images/` (optimized at build time via `astro:assets`); other static assets go in `public/assets/`
-- Requires Node.js >= 22.12.0
+- Requires Node.js >= 22.23.4 (required by Astro 7.4; CI uses Node 24)
 
 ## Deployment
 

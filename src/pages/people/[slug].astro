@@ -1,12 +1,9 @@
 ---
-import { readFileSync } from 'fs';
-import { join } from 'path';
-import '@citation-js/plugin-bibtex';
-import { Cite } from '@citation-js/core';
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PublicationList from '../../components/PublicationList.tsx';
+import { getSelectedPublications } from '../../scripts/bibtex';
 
 const profileImagesGlob = import.meta.glob<{ default: ImageMetadata }>(
   '/src/assets/profile-images/*.{jpg,jpeg,png,webp,avif}',
@@ -15,8 +12,6 @@ const profileImagesGlob = import.meta.glob<{ default: ImageMetadata }>(
 const profileImages: Record<string, ImageMetadata> = Object.fromEntries(
   Object.entries(profileImagesGlob).map(([path, mod]) => [path.split('/').pop()!, mod.default])
 );
-
-type Author = { given?: string; family?: string };
 
 export async function getStaticPaths() {
   const people = await getCollection('people');
@@ -46,27 +41,7 @@ const {
   education,
 } = person.data;
 
-const personPublications = (() => {
-  if (!selected_publications || selected_publications.length === 0) return [];
-  const bibContent = readFileSync(join(process.cwd(), 'src/data/publications.bib'), 'utf-8');
-  const cite = new Cite(bibContent);
-  return cite.data
-    .filter((entry: any) => selected_publications.includes(entry['citation-key']))
-    .map((entry: any) => ({
-      id: entry['citation-key'] as string,
-      type: entry.type as string,
-      title: entry.title as string,
-      authors: ((entry.author as Author[]) ?? [])
-        .map((a) => [a.given, a.family].filter(Boolean).join(' '))
-        .join(', '),
-      year: entry.issued?.['date-parts']?.[0]?.[0] ?? 0,
-      venue: (entry['container-title'] ?? '') as string,
-      url: (entry.URL ?? '') as string,
-      abstract: (entry.abstract ?? '') as string,
-      note: (entry.note ?? '') as string,
-    }))
-    .sort((a: any, b: any) => b.year - a.year);
-})();
+const personPublications = getSelectedPublications(selected_publications);
 ---
 
 <BaseLayout pageTitle={name}>

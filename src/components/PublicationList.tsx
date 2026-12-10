@@ -16,6 +16,8 @@ type Props = {
   publications: Publication[];
   showFilters: Boolean;
   pageLinks?: boolean;
+  idPrefix?: string;
+  groupByYear?: boolean;
 };
 
 const AUTHOR_COLLAPSE_THRESHOLD = 10;
@@ -48,7 +50,13 @@ function CollapsibleAuthors({ authors }: { authors: string }) {
   );
 }
 
-export default function PublicationList({ publications, showFilters, pageLinks }: Props) {
+export default function PublicationList({
+  publications,
+  showFilters,
+  pageLinks,
+  idPrefix = '',
+  groupByYear = true,
+}: Props) {
   const [selectedYears, setSelectedYears] = useState<number[]>([]);
   const lastClickedYear = useRef<number | null>(null);
 
@@ -85,9 +93,12 @@ export default function PublicationList({ publications, showFilters, pageLinks }
     },
     {} as Record<number, Publication[]>
   );
-  const displayYears = Object.keys(pubsByYear)
-    .map(Number)
-    .sort((a, b) => b - a);
+  const groups = groupByYear
+    ? Object.keys(pubsByYear)
+        .map(Number)
+        .sort((a, b) => b - a)
+        .map((year) => ({ year, entries: pubsByYear[year] }))
+    : [{ year: null, entries: filtered }];
 
   return (
     <div>
@@ -115,20 +126,26 @@ export default function PublicationList({ publications, showFilters, pageLinks }
         </div>
       )}
 
-      {displayYears.length === 0 ? (
+      {filtered.length === 0 ? (
         <p class="text-muted">No publications match the selected years.</p>
       ) : (
-        displayYears.map((year) => (
-          <section key={year}>
-            <h3
-              class="h6 fw-bold text-muted text-uppercase border-bottom pb-2 mb-3 mt-4"
-              id={`year-${year}`}
-            >
-              {year || 'Unknown'}
-            </h3>
-            <ul class="publication-list list-unstyled mb-0">
-              {pubsByYear[year].map((pub) => (
-                <li key={pub.id} id={pub.id} class="mt-2 pb-2">
+        groups.map(({ year, entries }) => (
+          <section key={year ?? 'all'}>
+            {year !== null && (
+              <h3
+                class="h6 fw-bold text-muted text-uppercase border-bottom pb-2 mb-3 mt-4"
+                id={`${idPrefix}year-${year}`}
+              >
+                {year || 'Unknown'}
+              </h3>
+            )}
+            <ul class={`publication-list list-unstyled mb-0${groupByYear ? '' : ' ms-0'}`}>
+              {entries.map((pub) => (
+                <li
+                  key={pub.id}
+                  id={`${idPrefix}${pub.id}`}
+                  class={groupByYear ? 'mt-2 pb-2' : 'mt-2'}
+                >
                   <div class="lh-sm mb-1">
                     {pageLinks ? (
                       <a href={`/publications#${pub.id}`} class="fw-semibold">

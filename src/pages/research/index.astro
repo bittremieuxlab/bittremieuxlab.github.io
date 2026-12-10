@@ -3,9 +3,11 @@ import { getCollection } from 'astro:content';
 import ResearchGrid from '../../components/ResearchGrid';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const allResearch = (await getCollection('research')).sort((a, b) =>
-  a.data.name.localeCompare(b.data.name)
-);
+const allResearch = (await getCollection('research')).sort((a, b) => {
+  const orderA = a.data.order ?? Number.POSITIVE_INFINITY;
+  const orderB = b.data.order ?? Number.POSITIVE_INFINITY;
+  return orderA === orderB ? a.data.name.localeCompare(b.data.name) : orderA - orderB;
+});
 
 const researchData = allResearch.map((r) => ({
   id: r.id,

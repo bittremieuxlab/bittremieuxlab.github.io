@@ -60,13 +60,9 @@ Runs on every **pull request** and push to `main`. Checks:
 
 ### Deploy (`.github/workflows/deploy.yml`)
 
-Runs on push to `main`. Builds the site and deploys to GitHub Pages using the official [withastro/action](https://github.com/withastro/action).
+Runs on push to `main` (or manually from the **Actions** tab). Builds the site and deploys to GitHub Pages at **https://bittremieuxlab.github.io/** using the official [withastro/action](https://github.com/withastro/action).
 
-**First-time setup:**
-
-1. Update `site` in `astro.config.mjs` to your actual domain or GitHub Pages URL.
-2. In the GitHub repo, go to **Settings > Pages** and set the source to **GitHub Actions**.
-3. If using a custom domain: add a `public/CNAME` file containing the domain and configure DNS.
+Required repo setting: **Settings > Pages > Source** must be **GitHub Actions**.
 
 ## Linter
 

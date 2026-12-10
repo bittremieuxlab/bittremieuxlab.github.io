@@ -47,7 +47,7 @@ jobs:
       - name: Install, build, and upload site
         uses: withastro/action@v5
         with:
-          node-version: 22.12
+          node-version: 24
 
   deploy:
     if: github.ref == 'refs/heads/main' # Guard: only publish from main

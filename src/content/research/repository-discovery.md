@@ -1,69 +1,53 @@
 ---
 name: 'Repository-scale molecular discovery'
-description: 'Public mass spectrometry repositories contain a wealth of unexplored biological and chemical information. We develop scalable algorithms to connect hundreds of millions of spectra, learn their underlying relationships, and propagate knowledge across experiments. By analyzing mass spectrometry data collectively rather than in isolation, we uncover molecular diversity and biological relationships that are inaccessible through conventional analyses of individual datasets.'
+description: >-
+  Public mass spectrometry repositories contain a wealth of unexplored biological and chemical
+  information. We develop scalable algorithms that learn relationships among spectra and use them
+  to connect observations across experiments. Analyzing these collections together reveals
+  molecular diversity and biological relationships that are difficult to see in individual datasets.
 tags: ['proteomics', 'metabolomics']
 selected_tools: ['gleams', 'falcon', 'suspect-library', 'treems2']
 order: 30
 ---
 
-## Turning public data repositories into molecular knowledge bases
+A signal left unassigned in one study may correspond to a molecule identified in another. When an unassigned spectrum recurs across independent experiments, it becomes a candidate for follow-up. At the sample level, shared spectra can reveal similarities in molecular composition before we know the identities of the molecules involved.
 
-Decades of mass spectrometry research have generated an enormous collection of publicly available proteomics and metabolomics data, capturing molecular observations across organisms, environments, diseases, and experimental conditions. Yet these datasets are predominantly analyzed in isolation, leaving much of their collective information unexplored.
+Finding these patterns means distinguishing molecular similarities from variation introduced by instruments and experimental conditions. Comparing every pair of spectra also becomes impractical as repositories grow. We develop representations and search algorithms that make these comparisons tractable.
 
-We view public data repositories not merely as archives of completed experiments, but as continuously expanding molecular knowledge bases. Our research develops scalable computational methods to uncover relationships between hundreds of millions of mass spectra, enabling discoveries that could not emerge from the analysis of individual experiments alone.
+## Recovering peptide identifications across studies
 
-## Learning the molecular landscape of mass spectra
+We developed **GLEAMS** to compare peptide spectra across entire repositories. Its neural network maps spectra into a compact space where measurements of the same peptide ion lie close together, making it possible to find related spectra across independent experiments.
 
-Comparing mass spectra across entire data repositories presents a fundamental computational challenge: exhaustive pairwise comparisons become prohibitively expensive as data volumes increase. Moreover, conventional spectral similarity measures do not necessarily capture the underlying molecular relationships.
+By applying GLEAMS to hundreds of millions of spectra from public human proteomics studies, we showed that joint analysis across experiments can recover peptide identifications for previously unexplained spectra. An identification made in one experiment can thus help interpret a spectrum from an unrelated study.
 
-To address this challenge, we developed **GLEAMS**, a deep twin neural network that maps mass spectra into a compact latent space. Through contrastive learning, the model learns to position spectra originating from the same peptide close together, creating a shared molecular landscape in which spectra from different experiments can be efficiently compared.
-
-By applying GLEAMS to hundreds of millions of publicly available human proteomics spectra, we demonstrated how joint analysis across experiments can recover peptide identifications for previously unexplained spectra. Molecular knowledge acquired in one experiment can thus inform the interpretation of spectra in entirely unrelated datasets.
-
-Beyond these additional identifications, we uncovered vast collections of repeatedly observed yet unidentified spectra. These constitute a rich resource for exploring the dark proteome: molecular signals that are consistently detected experimentally but remain unexplained by existing computational approaches.
+We also uncovered groups of spectra that were repeatedly observed yet remained unassigned. These give researchers a resource for exploring the **dark proteome** by pinpointing reproducible molecular signals whose origins remain unknown.
 
 <!-- selected_publications: Bittremieux2022 -->
 
-## Organizing massive collections of molecular observations
+## Consolidating repeated measurements
 
-The same molecule can be measured thousands of times across independent mass spectrometry experiments. Recognizing and consolidating these repeated observations makes large-scale data analysis more efficient while providing opportunities to recover molecular information from multiple measurements.
+The same molecule can be measured repeatedly within a study and across public datasets. Recognizing and consolidating these repeated observations makes large-scale data analysis more efficient while providing opportunities to recover molecular information from multiple measurements. **Falcon** represents tandem spectra as compact vectors, indexes them for fast nearest-neighbor search, and uses clustering to group spectra that have many close neighbors. Representative spectra from these groups can reduce redundancy in downstream searches and provide a basis for building spectral libraries.
 
-We developed **falcon**, a spectrum clustering algorithm that groups highly similar spectra without requiring prior knowledge of their molecular identities. Repeated molecular observations can subsequently be consolidated into representative spectra, reducing data redundancy while preserving relevant molecular information.
-
-Together, falcon and GLEAMS provide complementary approaches to organizing large-scale mass spectrometry data, supporting the construction of spectral libraries, the propagation of molecular identifications, and the exploration of systematically unidentified molecular signals.
+Together, Falcon and GLEAMS provide complementary approaches to organizing large-scale mass spectrometry data, supporting the construction of spectral libraries, the propagation of molecular identifications, and the exploration of systematically unidentified molecular signals.
 
 <!-- selected_publications: Bittremieux2021b Wang2026 -->
 
-## Discovering chemical diversity through knowledge propagation
+## Generating structural hypotheses for unknowns
 
-In untargeted metabolomics, only a small fraction of experimentally observed mass spectra can typically be annotated through comparison with reference spectral libraries. However, many unidentified spectra originate from molecules that are structurally related to compounds we already know.
+Reference libraries contain only a portion of the chemical diversity observed in untargeted metabolomics. To extend that coverage, we built molecular networks across public datasets and linked unannotated spectra to their closest annotated neighbors. The **nearest-neighbor suspect spectral library** makes those unannotated spectra searchable alongside information about how they relate to reference compounds.
 
-By constructing molecular networks across hundreds of millions of publicly available metabolomics spectra, we developed the **nearest-neighbor suspect spectral library**, a data-driven resource that extends existing molecular knowledge beyond experimentally characterized reference compounds.
+A suspect spectrum can help researchers recognize the same unknown in a new study. Shared fragments, shifted fragments, and the difference in precursor mass can then suggest what the unknown has in common with its annotated neighbor and what might distinguish them. Those relationships provide structural hypotheses that can be tested experimentally.
 
-The library captures previously unannotated spectra representing candidate structural analogs of known compounds. Each entry connects an unknown spectrum to its annotated molecular neighbor, providing information about their spectral relationship and mass difference. Rather than assigning an exact chemical structure, these relationships provide interpretable hypotheses about the molecular identity of previously unexplained signals.
-
-This approach effectively expands the chemical space accessible through spectral library searching by harnessing the collective experimental observations of the metabolomics community. We demonstrated its utility in characterizing acylcarnitine diversity, exploring natural product analogs, and investigating drug metabolism.
-
-Integrated into the GNPS ecosystem, the suspect spectral library makes repository-scale molecular knowledge directly available for the interpretation of new metabolomics experiments.
+We used this approach to propose structures for previously unannotated acylcarnitines, natural product analogs, and drug metabolism. Researchers can search the library through GNPS or build a suspect library tailored to their own molecular networks.
 
 <!-- selected_publications: Bittremieux2023a Zhao2025a Makni2026 -->
 
-## Reconstructing biological relationships from molecular phenotypes
+## Comparing samples by molecular phenotype
 
-Traditional molecular phylogenetics reconstructs evolutionary relationships from genetic sequences. However, an organism's genome represents only its genetic blueprint. Its proteome and metabolome capture how that blueprint is expressed, regulated, and shaped by environmental influences.
+Samples can be chemically similar even when few of their molecules have been identified. **TreeMS2** compares whole collections of tandem mass spectra by using approximate nearest-neighbor search to find the closest spectral matches across samples. It summarizes those matches as distances between samples and uses them to reconstruct trees of molecular similarity. This brings a phylogenetic approach to measured proteomes and metabolomes without requiring an identification for each spectrum.
 
-With **TreeMS2**, we extend the principles of molecular phylogenetics to mass spectrometry-based proteomics and metabolomics. Rather than relying on identified proteins, peptides, or metabolites, TreeMS2 directly compares collections of tandem mass spectra to quantify molecular similarity between biological samples.
+In bacterial proteomics, the resulting trees recovered relationships that agreed with established taxonomy. TreeMS2 also distinguished cell types from sparse single-cell proteomics data and grouped foods by their measured chemistry.
 
-In bacterial proteomics, TreeMS2 reconstructs relationships that closely resemble established taxonomic classifications without requiring genetic sequence information. In single-cell proteomics, it distinguishes different cell types directly from sparse spectral measurements. Applied to food metabolomics, it reveals relationships between foods based on their biochemical composition.
-
-This introduces a complementary perspective to sequence-based phylogenetics: organizing biological systems according to their experimentally observed molecular phenotypes. Whereas genomic comparisons primarily capture evolutionary history, proteomic and metabolomic comparisons additionally reflect functional biology and environmental influences.
+In studies of organisms, the trees reflect molecular phenotypes shaped by gene expression, metabolism, and the environment. Comparing them with sequence-based trees can reveal where molecular composition tracks evolutionary history and highlight divergences whose functional or environmental origins are worth investigating.
 
 <!-- selected_publications: Dierckx2026 -->
-
-## From individual spectra to interconnected molecular knowledge
-
-Across these projects, a shared principle is that the information contained in a mass spectrum extends beyond its individual molecular identity.
-
-Repeated observations provide evidence of reproducible molecular signals, neighboring spectra reveal potential structural relationships, and similarities between entire collections of spectra expose biological organization.
-
-By developing algorithms that operate at the scale of public data repositories, we exploit these relationships to transform disconnected experimental observations into reusable molecular knowledge.

@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import PublicationList from '../../components/PublicationList.tsx';
+import ResearchDescription from '../../components/ResearchDescription';
 import SoftwareToolCards from '../../components/SoftwareToolCards.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getSelectedPublications } from '../../scripts/bibtex';
@@ -45,7 +46,7 @@ const sections =
 ---
 
 <BaseLayout pageTitle={name}>
-  <p>{description}</p>
+  <p><ResearchDescription {description} /></p>
   {
     tags && tags.length > 0 && (
       <div class="d-flex flex-wrap gap-1 my-3">

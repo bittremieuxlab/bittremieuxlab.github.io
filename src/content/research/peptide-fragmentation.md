@@ -1,37 +1,38 @@
 ---
 name: 'Decoding the language of peptide fragmentation'
-description: 'We develop computational methods that learn the language of peptide fragmentation directly from mass spectrometry data. By moving beyond predefined peptide search spaces, post-translational modifications, and handcrafted scoring rules, our research enables the discovery of previously unidentified peptides and modifications.'
+description: >-
+  We develop models for _de novo_ peptide sequencing and scalable searches for unexpected
+  modifications. These approaches recover peptides and modifications that routine proteomics
+  searches can miss.
 tags: ['proteomics']
 selected_tools: ['casanovo', 'ann-solo']
 order: 10
 ---
 
-## Learning the language of peptide fragmentation
+The peptides we can identify shape our picture of a proteome. A conventional search tests sequences derived from a reference database and a small set of chosen modifications. Peptides outside that search space can produce clear, reproducible spectra and still go unassigned. This matters when studying the peptides cells present to the immune system, characterizing microbial communities with incomplete reference genomes, or investigating how proteins are modified.
 
-Every tandem mass spectrum encodes information about the molecular structure of a peptide. Deciphering this information, however, remains a fundamental challenge in computational proteomics. Conventional approaches rely on predefined protein sequence databases, expected post-translational modifications, and manually designed scoring functions, limiting what can be discovered.
+We develop two complementary ways to interpret that evidence. One learns to infer a peptide sequence directly from its fragmentation pattern. The other searches efficiently across a wide range of possible mass shifts to recover modified forms of peptides.
 
-Our research takes a different approach: learning the principles of peptide fragmentation directly from large-scale experimental data. By combining artificial intelligence with efficient computational algorithms, we develop methods that expand the scope of peptide identification, uncover unexpected modifications, and extract previously inaccessible information from proteomics experiments.
+## Sequencing peptides beyond reference databases
 
-## Discovering peptides beyond reference databases
+We co-developed **Casanovo**, which treats _de novo_ peptide sequencing as a translation problem from tandem mass spectra to peptide sequences. A transformer neural network learns from spectra with known sequences and uses the relationships among fragment peaks to predict the sequence residue by residue. This lets the model infer peptide sequences directly from the spectrum, including candidates that a reference search would never consider.
 
-Inspired by advances in natural language processing, we co-developed **Casanovo**, the first transformer-based approach for _de novo_ peptide sequencing. Casanovo formulates peptide identification as a machine translation problem: much like translating between two languages, it translates a tandem mass spectrum into an amino acid sequence.
+We have used Casanovo to expand peptide recovery in immunopeptidomics and to analyze complex microbial mixtures with incomplete sequence references. We also applied it to recurring, unassigned spectra in public human proteomics data. The resulting sequence candidates give researchers a starting point for investigating the **dark proteome**, including peptide signals that have been measured repeatedly but remain unexplained.
 
-By learning from millions of experimental mass spectra, Casanovo achieves state-of-the-art peptide sequencing performance without requiring prior knowledge of the proteins present in a sample. Its learned understanding of peptide fragmentation can also be leveraged as a scoring function for conventional database searching.
+<!-- selected_publications: Yilmaz2022 Yilmaz2024 -->
 
-This opens up particularly interesting opportunities in biological systems where reference databases are incomplete or inadequate. In immunopeptidomics, Casanovo enables the discovery of peptides presented to the immune system that escape conventional identification strategies. In metaproteomics, it enables the characterization of complex microbial communities without requiring comprehensive knowledge of their genomic composition. We have also applied Casanovo to explore the dark proteome, assigning peptide sequences to hundreds of thousands of previously unidentified human mass spectra.
+## Extending learned models across experiments
 
-Through continued methodological development, we have expanded Casanovo to accommodate different enzymatic digestion strategies and mass spectrometry platforms, including Orbitrap and timsTOF instruments. Casanovo is freely available as open-source software, complemented by a graphical user interface that makes deep learning-based peptide sequencing accessible without computational expertise.
+_De novo_ sequencing models learn from both peptide chemistry and the way their training data were collected. For example, training mostly on tryptic peptides can bias the predicted sequence termini, which matters for naturally processed peptides. Instrument platforms also differ in the fragmentation patterns they record. We characterize these sources of bias and optimize how we train models to reduce their impact across heterogeneous sources of variability, such as digestion protocols and instrument platforms.
 
-<!-- selected_publications: Yilmaz2024 Straub2026 Dammann2026 -->
+Casanovo's learned scoring can also rank candidates in a conventional database search, and its representations can be used to build data-efficient models for predicting spectral quality, detecting spectra with contributions from multiple peptides, and predicting whether a peptide is modified. **CasanovoGUI** brings peptide sequencing, database searching, and inspection of the results into a desktop application.
 
-## Uncovering unexpected molecular modifications
+<!-- selected_publications: Straub2026 Wen2026 Dammann2026 -->
 
-Proteins exhibit enormous molecular diversity beyond their genetically encoded sequences. Post-translational modifications regulate protein activity, localization, stability, and interactions, yet their systematic characterization remains challenging because of the vast number of possible modifications.
+## Finding unexpected modifications
 
-To address this challenge, we developed **ANN-SoLo**, a spectral library search engine that uses approximate nearest-neighbor indexing to enable efficient open modification searching. By comparing modified peptide spectra against their unmodified counterparts, ANN-SoLo can detect unexpected modifications without explicitly specifying them in advance.
+Post-translational modifications expand the ways a protein can act in a cell. Searching for many possible modifications at once is difficult because this requires considering a massive search space, leading to computational challenges and loss of sensitivity. **ANN-SoLo** uses approximate nearest-neighbor indexing to efficiently find promising candidates, then compares fragments while accounting for modification-induced mass shifts. This makes open modification searching practical without being constrained to a handful of prespecified modifications only.
 
-We subsequently integrated semisupervised machine learning to improve identification sensitivity and developed enhanced spectrum representations that better capture peptide fragmentation patterns. By integrating experimentally measured and computationally predicted spectral libraries, ANN-SoLo combines the strengths of spectral library searching and sequence database searching.
-
-These methodological advances enable new biological discoveries from existing proteomics data. For example, by reanalyzing publicly available SARS-CoV-2–human protein interaction data using open modification searching, we more than doubled the number of identified mass spectra and uncovered previously unreported modification sites on viral proteins. These findings generated new hypotheses about how phosphorylation, ubiquitination, and S-nitrosylation may influence virus–host interactions during infection.
+We improve the sensitivity of these searches with semisupervised machine learning and extend their coverage with predicted spectra for peptides missing from experimental libraries. In a reanalysis of public SARS-CoV-2 protein-interaction data, open searching revealed previously unreported modification sites. Connecting those sites to the interaction data suggested new hypotheses about how phosphorylation and other modifications may influence virus–host interactions during infection.
 
 <!-- selected_publications: Bittremieux2018 Adams2022 Arab2023 -->

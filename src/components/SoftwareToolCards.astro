@@ -1,12 +1,22 @@
 ---
 import { Image } from 'astro:assets';
-import annSoloLogo from '../assets/software-tools/ann-solo.png';
-import casanovoLogo from '../assets/software-tools/casanovo-logo.svg';
-import falconLogo from '../assets/software-tools/falcon-logo.png';
+import annSoloDarkLogo from '../assets/software-tools/ann-solo-symbol-dark.svg';
+import annSoloLightLogo from '../assets/software-tools/ann-solo-symbol-light.svg';
+import casanovoDarkLogo from '../assets/software-tools/casanovo-symbol-dark.svg';
+import casanovoLightLogo from '../assets/software-tools/casanovo-symbol-light.svg';
+import falconDarkLogo from '../assets/software-tools/falcon-symbol-dark.svg';
+import falconLightLogo from '../assets/software-tools/falcon-symbol-light.svg';
 import gleamsLogo from '../assets/software-tools/gleams-logo.png';
-import simbaLogo from '../assets/software-tools/simba-logo.png';
-import spectrumUtilsLogo from '../assets/software-tools/spectrum-utils.png';
-import suspectsLogo from '../assets/software-tools/suspects-logo.png';
+import rddMetabolomicsDarkLogo from '../assets/software-tools/rdd-metabolomics-symbol-dark.svg';
+import rddMetabolomicsLightLogo from '../assets/software-tools/rdd-metabolomics-symbol-light.svg';
+import simbaDarkLogo from '../assets/software-tools/simba-symbol-dark.svg';
+import simbaLightLogo from '../assets/software-tools/simba-symbol-light.svg';
+import spectrumUtilsDarkLogo from '../assets/software-tools/spectrum_utils-symbol-dark.svg';
+import spectrumUtilsLightLogo from '../assets/software-tools/spectrum_utils-symbol-light.svg';
+import suspectLibraryDarkLogo from '../assets/software-tools/suspect-library-symbol-dark.svg';
+import suspectLibraryLightLogo from '../assets/software-tools/suspect-library-symbol-light.svg';
+import treeMS2DarkLogo from '../assets/software-tools/treems2-symbol-dark.svg';
+import treeMS2LightLogo from '../assets/software-tools/treems2-symbol-light.svg';
 
 interface Props {
   selectedTools?: string[];
@@ -23,7 +33,8 @@ const softwareTools = [
     description:
       'Efficient open modification spectral library searching powered by approximate nearest neighbor indexing.',
     github: 'https://github.com/bittremieuxlab/ANN-SoLo',
-    image: annSoloLogo,
+    image: annSoloLightLogo,
+    darkImage: annSoloDarkLogo,
   },
   {
     id: 'casanovo',
@@ -31,14 +42,16 @@ const softwareTools = [
     description:
       'Transformer-powered de novo peptide sequencing beyond the limitations of sequence databases.',
     github: 'https://github.com/Noble-Lab/casanovo',
-    image: casanovoLogo,
+    image: casanovoLightLogo,
+    darkImage: casanovoDarkLogo,
   },
   {
     id: 'falcon',
     name: 'Falcon',
     description: 'Scalable tandem mass spectrum clustering for proteomics and metabolomics.',
     github: 'https://github.com/bittremieuxlab/falcon',
-    image: falconLogo,
+    image: falconLightLogo,
+    darkImage: falconDarkLogo,
   },
   {
     id: 'gleams',
@@ -50,21 +63,23 @@ const softwareTools = [
   },
   {
     id: 'suspect-library',
-    name: 'Nearest Neighbor Suspect Spectral Library',
+    name: 'Nearest neighbor suspect spectral library',
     description:
       'Data-driven analog spectral libraries that expand molecular discovery beyond known chemical structures.',
     github: 'https://github.com/bittremieux/gnps_suspect_library',
     website: 'https://suspect-library.bittremieuxlab.org/',
-    image: suspectsLogo,
+    image: suspectLibraryLightLogo,
+    darkImage: suspectLibraryDarkLogo,
   },
   {
     id: 'rdd-metabolomics',
-    name: 'RDD metabolomics',
+    name: 'Reference data-driven metabolomics',
     description:
       'Revealing the biological origins of unknown metabolites through reference spectral data.',
     github: 'https://github.com/bittremieuxlab/gnps-rdd',
     website: 'https://gnps-rdd.bittremieuxlab.org/',
-    image: 'https://placehold.co/600x400?text=gnps-rdd',
+    image: rddMetabolomicsLightLogo,
+    darkImage: rddMetabolomicsDarkLogo,
   },
   {
     id: 'simba',
@@ -72,7 +87,8 @@ const softwareTools = [
     description:
       'Molecular analog discovery by learning chemical structural similarity directly from tandem mass spectra.',
     github: 'https://github.com/bittremieuxlab/simba',
-    image: simbaLogo,
+    image: simbaLightLogo,
+    darkImage: simbaDarkLogo,
   },
   {
     id: 'spectrum-utils',
@@ -80,7 +96,8 @@ const softwareTools = [
     description:
       'Python toolkit for mass spectrometry data processing, annotation, and visualization.',
     github: 'https://github.com/bittremieux/spectrum_utils/',
-    image: spectrumUtilsLogo,
+    image: spectrumUtilsLightLogo,
+    darkImage: spectrumUtilsDarkLogo,
   },
   {
     id: 'treems2',
@@ -88,7 +105,8 @@ const softwareTools = [
     description:
       'Reconstructing molecular phylogenies directly from mass spectrometry data without molecular identification.',
     github: 'https://github.com/bittremieuxlab/TreeMS2',
-    image: 'https://placehold.co/600x400?text=TreeMS2',
+    image: treeMS2LightLogo,
+    darkImage: treeMS2DarkLogo,
   },
 ];
 
@@ -104,18 +122,20 @@ const tools = softwareTools
       <div class="software-grid">
         {tools.map((tool) => (
           <article class="card h-100 border-0 shadow-sm site-card software-card">
-            {typeof tool.image === 'string' ? (
-              <img
-                src={tool.image}
-                alt={`${tool.name} logo`}
-                class="card-img-top software-image"
-                loading="eager"
-              />
-            ) : (
+            <Image
+              src={tool.image}
+              alt={`${tool.name} logo`}
+              class:list={[
+                'card-img-top software-image',
+                { 'software-image-light': tool.darkImage },
+              ]}
+              loading="eager"
+            />
+            {tool.darkImage && (
               <Image
-                src={tool.image}
+                src={tool.darkImage}
                 alt={`${tool.name} logo`}
-                class="card-img-top software-image"
+                class="card-img-top software-image software-image-dark"
                 loading="eager"
               />
             )}
@@ -159,7 +179,7 @@ const tools = softwareTools
 <style>
   .software-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+    grid-template-columns: repeat(auto-fill, min(100%, 17.5rem));
     align-items: stretch;
     gap: 1rem;
   }
@@ -170,10 +190,19 @@ const tools = softwareTools
 
   .software-image {
     width: 100%;
-    height: 6rem;
-    padding: 0.75rem;
+    height: 10rem;
+    padding: 0.5rem;
     object-fit: contain;
     background-color: #f5f5f5;
+  }
+
+  .software-image-dark,
+  :global(html[data-bs-theme='dark']) .software-image-light {
+    display: none;
+  }
+
+  :global(html[data-bs-theme='dark']) .software-image-dark {
+    display: block;
   }
 
   .software-content {

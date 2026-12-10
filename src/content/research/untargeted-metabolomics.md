@@ -1,55 +1,44 @@
 ---
 name: 'Exploring the uncharted metabolome'
-description: 'The vast majority of molecular signals detected in untargeted metabolomics remain unexplained. By learning the chemical information encoded in mass spectra, we develop artificial intelligence methods that reveal structural relationships between molecules and connect experimental observations to molecular structures, expanding our ability to explore the chemical diversity of biological systems.'
+description: >-
+  For metabolites missing from spectral libraries, we train models to find structural analogs and
+  rank candidate structures, with a focus on testing how well their predictions generalize to
+  unfamiliar compounds and independent datasets.
 tags: ['metabolomics']
-selected_tools: ['simba', 'spectrawl']
+selected_tools: ['simba']
 order: 20
 ---
 
-## Making unexplored chemical diversity accessible
+Untargeted metabolomics detects chemical diversity well beyond the compounds represented in spectral libraries. An unmatched signal might come from a pathway intermediate, a natural product, or a drug metabolite. Even without an exact molecular annotation, the fragmentation pattern can still carry evidence about the molecule's chemical groups and its relationship to known compounds.
 
-Untargeted mass spectrometry-based metabolomics provides a powerful window into the chemical composition of biological systems. However, despite the ability to detect thousands of molecular signals in a single experiment, only a small fraction can typically be annotated. A fundamental limitation is that conventional spectral library searching requires experimentally measured reference spectra, which are available for only a minority of known chemical compounds.
+We build models that use this evidence at different levels. A related compound can suggest a molecular family or a plausible transformation. A ranked list of structures can guide which standards to measure or which candidates to characterize experimentally. Making reliable predictions on unfamiliar chemistry is central to the problem.
 
-Our research develops artificial intelligence methods that learn how molecular structure is encoded in tandem mass spectra. By moving beyond exact spectral matching toward structural similarity prediction and molecular structure retrieval, we expand the chemical diversity that can be characterized through untargeted metabolomics.
+## Finding chemical relatives with SIMBA
 
-## Discovering structurally related molecules
+Spectra from structurally related molecules can look quite different when a small chemical change affects how a compound fragments. The ability of conventional matching scores to retrieve analogs depends on the compound class and on the type and position of the structural change.
 
-Many unannotated mass spectra originate from molecules that are structurally related to known compounds. These may represent intermediates in metabolic pathways, previously uncharacterized natural products, drug metabolites, or other molecular derivatives. Recognizing such structural relationships provides valuable chemical information even when the exact molecular identity remains unknown.
-
-However, conventional spectral similarity measures, such as modified cosine similarity, do not adequately capture the structural complexity of small molecules. Spectral similarity does not necessarily translate into structural similarity, particularly when molecules differ by multiple chemical modifications.
-
-To address this challenge, we developed **SIMBA**, a transformer-based neural network that learns to predict structural differences between molecules directly from their tandem mass spectra.
-
-A distinctive aspect of SIMBA is that it moves beyond abstract spectral similarity scores toward chemically interpretable measures of molecular relatedness. By jointly predicting complementary molecular graph distances, SIMBA estimates both the number of structural modifications separating two molecules and the extent of these modifications at the atomic and bond level.
-
-This enables the systematic discovery of structural analogs, including molecules that differ through multiple chemical transformations. Rather than relying on exact matches to reference spectra, SIMBA exploits existing spectral libraries as entry points into a much broader chemical space, providing interpretable structural hypotheses for previously unexplained molecular signals.
+**SIMBA** learns directly from pairs of tandem spectra to estimate how much of the molecular graph two compounds share and how many substructure edits separate them. This approach retrieved structurally closer analogs than alternative methods. It also turns spectral comparisons into chemically interpretable results that can guide follow-up, even when a molecule differs from its nearest reference by several changes.
 
 <!-- selected_publications: Bittremieux2022c PiedrahitaGiraldo2026 -->
 
-## Connecting mass spectra to molecular structures
+## Ranking candidate structures with Spectrawl
 
-While analog searching extends molecular annotation to the chemical neighborhoods surrounding reference compounds, molecular structure databases encompass a considerably larger chemical space than spectral libraries. Searching these databases directly makes it possible to annotate molecules for which no experimental reference spectra are available.
+Chemical databases include structures for many more compounds than spectral libraries cover. We are developing **Spectrawl** to search that larger space by learning which molecular substructures leave recognizable signatures in fragment spectra. The model uses that information to rank candidate structures according to how well their chemistry agrees with the observed spectrum.
 
-We developed **Spectrawl** to bridge the gap between experimental mass spectra and molecular structure databases. The central idea is to learn representations of molecular substructures directly from tandem mass spectra, exploiting the relationship between molecular fragmentation and the chemical building blocks of small molecules.
+This complements analog searching. An analog suggests what an unknown molecule resembles, while structure retrieval gives researchers a shortlist of specific compounds to investigate, including compounds for which no experimental reference spectrum is available.
 
-By learning which structural characteristics are encoded in fragmentation patterns, Spectrawl connects experimental spectra to candidate molecular structures. This enables molecular annotation without requiring a previously measured reference spectrum for the compound itself.
+## Testing generalization across compounds and datasets
 
-Through its substructure representation learning approach, Spectrawl achieves state-of-the-art molecular annotation performance, demonstrating the value of learning chemically meaningful representations from mass spectrometry data.
-
-Together, SIMBA and Spectrawl provide complementary strategies for exploring the unannotated metabolome: discovering structural relationships between experimentally observed molecules and retrieving candidate structures from the much larger universe of known chemical compounds.
-
-<!-- selected_publications: DeWaele2027 -->
-
-## Establishing rigorous benchmarks for computational metabolomics
-
-Meaningful progress in AI-driven molecular annotation requires more than developing increasingly sophisticated neural networks. It also requires rigorous evaluation to establish whether computational methods genuinely generalize to previously unseen chemical structures.
-
-We contributed to the development of **MassSpecGym**, a community-driven benchmark for machine learning-based molecular discovery from tandem mass spectra. MassSpecGym establishes standardized datasets, evaluation protocols, and computational challenges for molecular structure retrieval, _de novo_ structure generation, and spectrum prediction.
-
-Importantly, its evaluation framework explicitly challenges models to generalize beyond the chemical structures encountered during training. This enables more meaningful comparisons between computational approaches and facilitates collaboration between the metabolomics and machine learning communities.
+To discover new compounds, annotation methods must be able to interpret chemistry that was poorly represented during training. We helped develop **MassSpecGym**, a shared benchmark for structure retrieval, _de novo_ structure generation, and spectrum prediction. It separates molecules by structural dissimilarity so that test results reflect how models handle unfamiliar structures.
 
 We complement these benchmarking efforts with independent reproducibility and generalizability studies of existing computational metabolomics methods. By reproducing published results, evaluating performance on independent datasets, and systematically investigating individual model components, we examine which methodological innovations genuinely contribute to molecular annotation performance.
 
-These efforts establish a scientific foundation for developing computational methods that are not only accurate on benchmark datasets, but whose capabilities and limitations are understood when applied to new experimental data.
-
 <!-- selected_publications: Heirman2024 Bushuiev2024 -->
+
+## Predicting which spectra will be identifiable
+
+Decisions about which ions to fragment determine what an untargeted experiment can discover. We are investigating how well the precursor scan and acquisition settings can predict whether a follow-up fragment spectrum will support an identification. We use **positive-unlabeled learning** because a missing annotation can reflect low-quality data or a gap in the reference library. Confirmed identifications provide examples the model can learn from, while unlabeled spectra can include both informative and ambiguous measurements.
+
+The goal is to use this prediction during acquisition, when several candidate ions can compete for limited instrument time. Prioritizing ions that are likely to yield interpretable spectra could help an experiment collect more useful evidence in the first place.
+
+<!-- selected_publications: Bekbergenova2026 -->

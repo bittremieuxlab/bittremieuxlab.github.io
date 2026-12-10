@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import ResearchDescription from './ResearchDescription';
 
 type Research = {
   id: string;
@@ -62,16 +63,19 @@ export default function ResearchGrid({ research, baseUrl }: Props) {
             <a
               key={item.id}
               href={`${baseUrl}/${item.id}`}
-              class="card text-decoration-none text-reset border-0 shadow-sm"
-              style="transition: box-shadow 0.15s"
-              onMouseOver={(e) =>
-                (e.currentTarget.style.boxShadow = '0 .5rem 1rem rgba(0,0,0,.15)')
-              }
-              onMouseOut={(e) => (e.currentTarget.style.boxShadow = '')}
+              class="card text-decoration-none text-reset border-0 shadow-sm site-card"
             >
               <div class="card-body">
-                <h5 class="card-title mb-1">{item.name}</h5>
-                <p class="card-text text-muted mb-2">{item.description}</p>
+                <div class="d-flex justify-content-between align-items-baseline gap-3">
+                  <h2 class="h5 card-title mb-1">{item.name}</h2>
+                  <span
+                    class="bi bi-arrow-right text-body-secondary flex-shrink-0"
+                    aria-hidden="true"
+                  />
+                </div>
+                <p class="card-text text-muted mb-2">
+                  <ResearchDescription description={item.description} />
+                </p>
                 {item.tags.length > 0 && (
                   <div class="d-flex flex-wrap gap-1">
                     {item.tags.map((tag) => (

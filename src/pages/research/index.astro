@@ -20,5 +20,12 @@ const pageTitle = 'Research';
 ---
 
 <BaseLayout pageTitle={pageTitle}>
+  <p class="mb-4">
+    We develop algorithmic solutions and machine learning methods that expand what scientists can
+    learn from mass spectrometry data. We combine artificial intelligence with innovative
+    bioinformatics tools to learn how molecular information is encoded in mass spectra and to
+    connect related measurements across experiments. These methods provide new ways to investigate
+    molecular diversity in proteomics and metabolomics and uncover its biological significance.
+  </p>
   <ResearchGrid research={researchData} baseUrl="/research" client:load />
 </BaseLayout>

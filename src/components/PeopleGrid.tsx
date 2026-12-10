@@ -47,7 +47,7 @@ export default function PeopleGrid({ people, baseUrl }: Props) {
             {roles.map((role) => (
               <button
                 key={role}
-                class={`btn btn-sm ${activeRole === role ? 'btn-primary' : 'btn-outline-primary'}`}
+                class={`btn btn-sm ${activeRole === role ? 'btn-secondary' : 'btn-outline-secondary'}`}
                 onClick={() => setActiveRole(activeRole === role ? null : role)}
               >
                 {role}

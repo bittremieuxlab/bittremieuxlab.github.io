@@ -21,6 +21,16 @@ $font-family-sans-serif:
 $input-focus-box-shadow: none;
 $form-select-focus-box-shadow: none;
 
+// Brand color: Okabe-Ito blue (as in color-blind mode) instead of Bootstrap's default blue.
+// --bs-primary / --bs-link-color in _colors.scss.
+$primary: #0072b2;
+
+// Buttons: pill shape (matching the search field)
+$btn-border-radius: 50rem;
+$btn-border-radius-sm: 50rem;
+$btn-border-radius-lg: 50rem;
+$btn-padding-x-sm: 0.75rem;
+
 @import 'bootstrap/scss/bootstrap';
 
 // Modern pill search field (header): soft-filled and borderless at rest, then

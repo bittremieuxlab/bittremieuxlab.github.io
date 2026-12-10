@@ -33,13 +33,13 @@ html[data-bs-theme='light'] {
   --bs-heading-color: #212529;
   --bs-secondary-color: #6c757d;
 
-  // Brand / primary
-  --bs-primary: #0d6efd;
-  --bs-primary-rgb: 13, 110, 253;
+  // Brand / primary: Okabe-Ito blue (keep in sync with $primary in bootstrap.scss)
+  --bs-primary: #0072b2;
+  --bs-primary-rgb: 0, 114, 178;
 
   // Links
-  --bs-link-color: #0d6efd;
-  --bs-link-hover-color: #0a58ca;
+  --bs-link-color: #0072b2;
+  --bs-link-hover-color: #005a8e;
 
   // Borders
   --bs-border-color: #dee2e6;
@@ -70,13 +70,13 @@ html[data-bs-theme='dark'] {
   --bs-heading-color: #dee2e6;
   --bs-secondary-color: #adb5bd;
 
-  // Brand / primary (lighter shade for dark backgrounds)
-  --bs-primary: #6ea8fe;
-  --bs-primary-rgb: 110, 168, 254;
+  // Brand / primary (lighter shade of the Okabe-Ito blue for dark backgrounds)
+  --bs-primary: #66aad1;
+  --bs-primary-rgb: 102, 170, 209;
 
   // Links
-  --bs-link-color: #6ea8fe;
-  --bs-link-hover-color: #9ec5fe;
+  --bs-link-color: #66aad1;
+  --bs-link-hover-color: #99c7e0;
 
   // Borders
   --bs-border-color: #495057;
@@ -89,6 +89,12 @@ html[data-bs-theme='dark'] {
   // Anchor-target highlight flash (e.g. linked publication).
   // Stronger/more luminous than light mode so it reads on the dark body bg.
   --pub-highlight: rgba(255, 193, 7, 0.4);
+
+  // Outline primary: lighter blue text/border so it stays readable on the dark background
+  .btn-outline-primary {
+    --bs-btn-color: #66aad1;
+    --bs-btn-border-color: #66aad1;
+  }
 
   // Button secondary
   .btn-secondary {

@@ -112,6 +112,7 @@ export default function PublicationList({
               <button
                 key={year}
                 class={`btn btn-sm ${selectedYears.includes(year) ? 'btn-secondary' : 'btn-outline-secondary'}`}
+                title="Click to toggle · Shift+click to select a range"
                 onClick={(e) => toggleYear(year, e.shiftKey)}
               >
                 {year}

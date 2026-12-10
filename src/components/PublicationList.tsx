@@ -146,7 +146,9 @@ export default function PublicationList({
                   id={`${idPrefix}${pub.id}`}
                   class={groupByYear ? 'mt-2 pb-2' : 'mt-2'}
                 >
-                  <div class="lh-sm mb-1">
+                  {/* Flex-wrap: the note badge sits beside a short title, or moves to its own
+                      row (with row-gap spacing) when it doesn't fit. */}
+                  <div class="lh-sm mb-1 d-flex flex-wrap align-items-baseline column-gap-2 row-gap-1">
                     {pageLinks ? (
                       <a href={`/publications#${pub.id}`} class="fw-semibold">
                         {pub.title}
@@ -158,7 +160,11 @@ export default function PublicationList({
                     ) : (
                       <span class="fw-semibold">{pub.title}</span>
                     )}
-                    {pub.note && <span class="badge bg-secondary mx-2">{pub.note}</span>}
+                    {pub.note && (
+                      <span class="badge bg-secondary text-wrap text-break text-start lh-sm">
+                        {pub.note}
+                      </span>
+                    )}
                   </div>
                   <div class="text-muted small lh-sm">
                     <CollapsibleAuthors authors={pub.authors} />

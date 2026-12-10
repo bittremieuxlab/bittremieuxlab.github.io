@@ -87,4 +87,4 @@ Bootstrap 5 + custom SCSS in `src/styles/`. Bootstrap Icons for iconography. Lig
 
 ## Deployment
 
-`.github/workflows/deploy.yml` exists but is currently commented out. Deployment workflow is not yet active.
+Live at https://bittremieuxlab.github.io/ (GitHub Pages, repo `bittremieuxlab/bittremieuxlab.github.io`). `.github/workflows/deploy.yml` builds and deploys on every push to `main`, and can be re-run manually from the Actions tab. The site is served from the domain root (no `base`), so internal links stay root-absolute.

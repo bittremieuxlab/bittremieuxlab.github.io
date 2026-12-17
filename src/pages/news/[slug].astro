@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -12,7 +13,7 @@ export async function getStaticPaths() {
 
 const { item } = Astro.props;
 const { Content } = await render(item);
-const { title, date, description } = item.data;
+const { title, date, description, image, image_alt } = item.data;
 ---
 
 <BaseLayout pageTitle={title}>
@@ -20,5 +21,25 @@ const { title, date, description } = item.data;
     {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
   </p>
   <p class="lead my-3">{description}</p>
+  {
+    image && (
+      <Image
+        src={image}
+        alt={image_alt ?? title}
+        width={Math.min(image.width, 1600)}
+        widths={[640, 960, 1600]}
+        sizes="(max-width: 768px) 100vw, 768px"
+        loading="eager"
+        class="img-fluid rounded my-4 d-block mx-auto news-image"
+      />
+    )
+  }
   <Content />
 </BaseLayout>
+
+<style>
+  .news-image {
+    max-width: min(100%, 48rem);
+    height: auto;
+  }
+</style>

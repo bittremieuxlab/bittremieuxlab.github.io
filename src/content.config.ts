@@ -74,12 +74,15 @@ const research = defineCollection({
 
 const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    description: z.string(),
-    url: z.string().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      date: z.coerce.date(),
+      description: z.string(),
+      url: z.string().optional(),
+      image: image().optional(),
+      image_alt: z.string().optional(),
+    }),
 });
 
 const positions = defineCollection({

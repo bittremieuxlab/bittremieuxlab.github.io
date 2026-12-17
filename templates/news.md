@@ -7,6 +7,8 @@ description: 'One or two sentences summarising the news item. Shown on the news 
 
 # OPTIONAL
 url: 'https://link-to-external-article-or-doi.com' # e.g. paper DOI, press release, blog post
+# image: '../../assets/news/2026-01-15-paper-accepted.jpg'
+# image_alt: 'Brief description of the image'
 ---
 
 Write a longer content here in Markdown (optional).

@@ -61,10 +61,11 @@ To show publications on a person's page, add the citation key to their `selected
 
 ### Adding a news item
 
-1. Copy `templates/news.md` to `src/content/news/YYYY-MM-short-title.md`
-   - Example: `2025-06-grant-awarded.md`
-2. Fill in the frontmatter — `title`, `date`, `description` are required
+1. Copy `templates/news.md` to `src/content/news/YYYY-MM-DD-short-title.md`
+   - Example: `2026-01-15-paper-accepted.md`
+2. Fill in the frontmatter — `title`, `date` (`YYYY-MM-DD`), and `description` are required
 3. Add a `url` if there is an external link (DOI, press release, etc.)
+4. Optionally place a photo in `src/assets/news/` and set `image` (relative path, e.g. `../../assets/news/2026-01-15-paper-accepted.jpg`) and `image_alt` in the frontmatter
 
 ### Adding a research area
 

@@ -19,7 +19,7 @@ We reanalyzed data from the **Periodic Table of Food Initiative**, which measure
 
 Patterns across food groups can point to possible routes by which compounds enter the food supply. Taxonomic information can also suggest previously unreported associations between natural products and their potential biological sources. These hypotheses connect food composition to agricultural practice and environmental exposure and help prioritize compounds and sources for follow-up.
 
-<!-- selected_publications: MendozaCantu2026a -->
+<!-- selected_publications: mendozacantu2026-ptfi-food-metabolomics -->
 
 ## Measuring the chemical effects of processing
 
@@ -27,7 +27,7 @@ Traditional processing can change the chemistry of a crop through both microbial
 
 These profiles show why the crop and its preparation both matter when interpreting food composition. We are also investigating how dehulling and malting affect the chemistry of **Bambara groundnut**, a traditionally cultivated African legume.
 
-<!-- selected_publications: MendozaCantu2026b -->
+<!-- selected_publications: mendozacantu2026-cassava-cocoyam-ferment mendozacantu2026-bambara-groundnut -->
 
 ## Extending the global coverage of food references
 
@@ -43,4 +43,4 @@ An unidentified spectrum can still offer clues about where a molecular signal co
 
 Diet is one application. By comparing human metabolomes with food reference profiles, we recovered distinct signatures of vegan and omnivorous diets. Reference data-driven metabolomics is available through an open-source platform so researchers can revisit their own datasets with reference collections suited to the questions they want to ask.
 
-<!-- selected_publications: Gauglitz2022 MendozaCantu2026 -->
+<!-- selected_publications: gauglitz2022-reference-data-driven mendozacantu2026-gnps-rdd -->

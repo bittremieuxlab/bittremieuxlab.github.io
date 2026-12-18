@@ -32,8 +32,8 @@ links:
 # Selected set of publications:
 # Note: All publications (citation keys) must match an existing publication in src/data/publications.bib
 selected_publications:
-  - 'Heirman2024'
-  - 'Bushuiev2024'
+  - 'heirman2024-mist-reusability'
+  - 'bushuiev2024-massspecgym'
 
 education:
   - 'M.Sc. Engineering: Computer Science, KU Leuven, 2023'

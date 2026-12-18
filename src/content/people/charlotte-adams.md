@@ -27,8 +27,8 @@ links:
 
 # selected_publications: citation keys from src/data/publications.bib
 selected_publications:
-  - 'Adams2025a'
-  - 'Adams2024'
+  - 'adams2025-ml-clinical-proteomics'
+  - 'adams2024-prosit-timstof'
 
 education:
   - 'PhD Computational mass spectrometry, University of Antwerp, 2024'

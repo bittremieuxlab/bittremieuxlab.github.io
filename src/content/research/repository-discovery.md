@@ -22,7 +22,7 @@ By applying GLEAMS to hundreds of millions of spectra from public human proteomi
 
 We also uncovered groups of spectra that were repeatedly observed yet remained unassigned. These give researchers a resource for exploring the **dark proteome** by pinpointing reproducible molecular signals whose origins remain unknown.
 
-<!-- selected_publications: Bittremieux2022 -->
+<!-- selected_publications: bittremieux2022-gleams -->
 
 ## Consolidating repeated measurements
 
@@ -30,7 +30,7 @@ The same molecule can be measured repeatedly within a study and across public da
 
 Together, Falcon and GLEAMS provide complementary approaches to organizing large-scale mass spectrometry data, supporting the construction of spectral libraries, the propagation of molecular identifications, and the exploration of systematically unidentified molecular signals.
 
-<!-- selected_publications: Bittremieux2021b Wang2026 -->
+<!-- selected_publications: bittremieux2025-falcon wang2026-incremental-msms -->
 
 ## Generating structural hypotheses for unknowns
 
@@ -40,7 +40,7 @@ A suspect spectrum can help researchers recognize the same unknown in a new stud
 
 We used this approach to propose structures for previously unannotated acylcarnitines, natural product analogs, and drug metabolism. Researchers can search the library through GNPS or build a suspect library tailored to their own molecular networks.
 
-<!-- selected_publications: Bittremieux2023a Zhao2025a Makni2026 -->
+<!-- selected_publications: bittremieux2023-suspect-library zhao2025-gnps-drug-library makni2026-suspect-library-composer -->
 
 ## Comparing samples by molecular phenotype
 
@@ -50,4 +50,4 @@ In bacterial proteomics, the resulting trees recovered relationships that agreed
 
 In studies of organisms, the trees reflect molecular phenotypes shaped by gene expression, metabolism, and the environment. Comparing them with sequence-based trees can reveal where molecular composition tracks evolutionary history and highlight divergences whose functional or environmental origins are worth investigating.
 
-<!-- selected_publications: Dierckx2026 -->
+<!-- selected_publications: dierckx2026-treems2 -->

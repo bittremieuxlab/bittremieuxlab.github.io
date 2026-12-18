@@ -35,12 +35,12 @@ links:
 
 # selected_publications: citation keys from src/data/publications.bib
 selected_publications:
-  - 'Dens2023'
-  - 'Dens2023a'
-  - 'Dens2023b'
-  - 'Dens2024'
-  - 'Dens2024a'
-  - 'Pominova2026'
+  - 'dens2023-tcr-binding-patterns'
+  - 'dens2023-tcr-negative-bias'
+  - 'dens2023-paired-cross-attention'
+  - 'dens2024-proteomics-ml-data'
+  - 'dens2024-mostert-2s'
+  - 'pominova2026-denovo-peptide-benchmark'
 
 education:
   - 'Dr. of Science: Computer Science (PhD), University of Antwerp, 2024'

@@ -28,7 +28,7 @@ links:
 
 # selected_publications: citation keys from src/data/publications.bib
 selected_publications:
-  - 'Pominova2026'
+  - 'pominova2026-denovo-peptide-benchmark'
 
 education:
   - 'Ph.D. Computer Science, University of Antwerp, 2023–present'

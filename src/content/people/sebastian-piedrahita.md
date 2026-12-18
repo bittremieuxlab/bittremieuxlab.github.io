@@ -30,6 +30,7 @@ links:
 # Selected set of publications:
 # Note: All publications (citation keys) must match an existing publication in src/data/publications.bib
 selected_publications:
+  - 'piedrahitagiraldo2026-simba'
   - 'giraldo2021efficient'
   - 'giraldo2020vocell'
   - 'giraldo2018laika'

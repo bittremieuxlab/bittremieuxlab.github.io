@@ -3,7 +3,7 @@
 
 name: 'Firstname Lastname'
 email: 'firstname.lastname@uantwerpen.be'
-role: 'PhD Student' # Professor | Assistant Professor | PI | Postdoc | PhD Student | MSc Student | Software Engineer | Machine Learning Engineer
+role: 'PhD Student' # Professor | Assistant Professor | PI | Postdoc | PhD Student | MSc Student | Visiting Researcher | Software Engineer | Machine Learning Engineer
 status: 'active' # active | alumni | collaborator
 
 # ----- REQUIRED fields (end)
@@ -44,8 +44,9 @@ awards:
   - 'Award X, CONFERENCE 2024'
   - 'Award Y, ... 2025'
 
-# FOR COLLABORATORS from another institution: also add
+# FOR VISITORS OR COLLABORATORS from another institution:
 affiliation: 'Collaborating University Name'
+period: 'Aug – Oct 2025'
 
 # ----- OPTIONAL fields (end)
 ---

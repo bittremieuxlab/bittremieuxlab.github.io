@@ -19,7 +19,7 @@ We co-developed **Casanovo**, which treats _de novo_ peptide sequencing as a tra
 
 We have used Casanovo to expand peptide recovery in immunopeptidomics and to analyze complex microbial mixtures with incomplete sequence references. We also applied it to recurring, unassigned spectra in public human proteomics data. The resulting sequence candidates give researchers a starting point for investigating the **dark proteome**, including peptide signals that have been measured repeatedly but remain unexplained.
 
-<!-- selected_publications: Yilmaz2022 Yilmaz2024 -->
+<!-- selected_publications: yilmaz2022-casanovo yilmaz2024-casanovo -->
 
 ## Extending learned models across experiments
 
@@ -27,7 +27,7 @@ _De novo_ sequencing models learn from both peptide chemistry and the way their 
 
 Casanovo's learned scoring can also rank candidates in a conventional database search, and its representations can be used to build data-efficient models for predicting spectral quality, detecting spectra with contributions from multiple peptides, and predicting whether a peptide is modified. **CasanovoGUI** brings peptide sequencing, database searching, and inspection of the results into a desktop application.
 
-<!-- selected_publications: Straub2026 Wen2026 Dammann2026 -->
+<!-- selected_publications: straub2026-casanovo-improvements wen2026-casanovogui dammann2026-casanovotims -->
 
 ## Finding unexpected modifications
 
@@ -35,4 +35,4 @@ Post-translational modifications expand the ways a protein can act in a cell. Se
 
 We improve the sensitivity of these searches with semisupervised machine learning and extend their coverage with predicted spectra for peptides missing from experimental libraries. In a reanalysis of public SARS-CoV-2 protein-interaction data, open searching revealed previously unreported modification sites. Connecting those sites to the interaction data suggested new hypotheses about how phosphorylation and other modifications may influence virus–host interactions during infection.
 
-<!-- selected_publications: Bittremieux2018 Adams2022 Arab2023 -->
+<!-- selected_publications: bittremieux2018-ann-solo adams2022-sarscov2-modification arab2023-ann-solo-rescoring -->

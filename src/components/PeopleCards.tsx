@@ -6,6 +6,8 @@ type Person = {
   bio_short?: string;
   photo?: string;
   tags: string[];
+  affiliation?: string;
+  period?: string;
 };
 
 type Props = {
@@ -42,7 +44,13 @@ export default function PeopleCards({ people, baseUrl }: Props) {
             </div>
             <div class="card-body text-center">
               <h5 class="card-title mb-0">{person.name}</h5>
-              <p class="text-muted small mb-2">{person.role}</p>
+              <p
+                class={`text-muted small ${person.affiliation || person.period ? 'mb-1' : 'mb-2'}`}
+              >
+                {person.role}
+              </p>
+              {person.affiliation && <p class="text-muted small mb-0">{person.affiliation}</p>}
+              {person.period && <p class="text-muted small mb-0">{person.period}</p>}
               {/* {person.bio_short && (
                 <p
                   class="card-text small text-muted"

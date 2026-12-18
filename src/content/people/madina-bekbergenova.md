@@ -18,6 +18,10 @@ links:
   github: 'https://github.com/madina1203'
   orcid: '0009-0007-6356-9754'
 
+selected_publications:
+  - 'bekbergenova2026-pu-ms2-identifiability'
+  - 'bekbergenova2026-metabot'
+
 education:
   - "PhD, joint program at University of Antwerp and Université Côte d'Azur, 2023–present"
   - "M.Sc. Applied Mathematics: Stochastic Modelling in Neuroscience, Erasmus Mundus InterMaths program (University of L'Aquila, University of Hamburg, Université Côte d'Azur), 2021–2023"

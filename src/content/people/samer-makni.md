@@ -26,7 +26,8 @@ links:
   orcid: '0009-0000-5434-1829'
   linkedin: 'https://www.linkedin.com/in/samermakni/'
 # selected_publications: citation keys from src/data/publications.bib
-#selected_publications:
+selected_publications:
+  - 'makni2026-suspect-library-composer'
 
 education:
   - 'Ph.D. Computer Science, University of Antwerp, 2025–present'

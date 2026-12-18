@@ -19,7 +19,7 @@ Spectra from structurally related molecules can look quite different when a smal
 
 **SIMBA** learns directly from pairs of tandem spectra to estimate how much of the molecular graph two compounds share and how many substructure edits separate them. This approach retrieved structurally closer analogs than alternative methods. It also turns spectral comparisons into chemically interpretable results that can guide follow-up, even when a molecule differs from its nearest reference by several changes.
 
-<!-- selected_publications: Bittremieux2022c PiedrahitaGiraldo2026 -->
+<!-- selected_publications: bittremieux2022-spectral-alignment piedrahitagiraldo2026-simba -->
 
 ## Ranking candidate structures with Spectrawl
 
@@ -33,7 +33,7 @@ To discover new compounds, annotation methods must be able to interpret chemistr
 
 We complement these benchmarking efforts with independent reproducibility and generalizability studies of existing computational metabolomics methods. By reproducing published results, evaluating performance on independent datasets, and systematically investigating individual model components, we examine which methodological innovations genuinely contribute to molecular annotation performance.
 
-<!-- selected_publications: Heirman2024 Bushuiev2024 -->
+<!-- selected_publications: heirman2024-mist-reusability bushuiev2024-massspecgym -->
 
 ## Predicting which spectra will be identifiable
 
@@ -41,4 +41,4 @@ Decisions about which ions to fragment determine what an untargeted experiment c
 
 The goal is to use this prediction during acquisition, when several candidate ions can compete for limited instrument time. Prioritizing ions that are likely to yield interpretable spectra could help an experiment collect more useful evidence in the first place.
 
-<!-- selected_publications: Bekbergenova2026 -->
+<!-- selected_publications: bekbergenova2026-pu-ms2-identifiability -->

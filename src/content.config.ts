@@ -10,6 +10,7 @@ const personRoles = z.enum([
   'Postdoc',
   'PhD Student',
   'MSc Student',
+  'Visiting Researcher',
   'Software Engineer',
   'Machine Learning Engineer',
 ]);
@@ -45,7 +46,8 @@ const people = defineCollection({
       .optional(),
     bio_short: z.string().optional(),
     pronouns: z.string().optional(),
-    affiliation: z.string().optional(), // institution name for external collaborators
+    affiliation: z.string().optional(), // home institution (e.g. for visitors or external collaborators)
+    period: z.string().optional(), // visit or stay period (e.g. "Aug – Oct 2025")
     links: z
       .object({
         website: z.url().optional(),

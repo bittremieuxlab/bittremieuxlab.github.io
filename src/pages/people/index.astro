@@ -36,6 +36,8 @@ const peopleData = await Promise.all(
     bio_short: p.data.bio_short,
     photo: await resolvePhoto(p.data.photo),
     tags: p.data.tags,
+    affiliation: p.data.affiliation,
+    period: p.data.period,
   }))
 );
 

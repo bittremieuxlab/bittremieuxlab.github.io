@@ -23,8 +23,10 @@ links:
 
 # selected_publications: citation keys from src/data/publications.bib
 selected_publications:
-  - 'MendozaCantu2025'
-  - 'MendozaCantu2026'
+  - 'mendozacantu2026-bambara-groundnut'
+  - 'mendozacantu2026-cassava-cocoyam-ferment'
+  - 'mendozacantu2026-ptfi-food-metabolomics'
+  - 'mendozacantu2026-gnps-rdd'
 ---
 
 I'm Alejandro, a PhD student in computational metabolomics and foodomics at the University of Antwerp. My research has two main threads: developing computational approaches for reference data-driven metabolomics, and applying untargeted metabolomics tools to characterize understudied foods.

@@ -151,15 +151,21 @@ export default function PublicationList({
                       row (with row-gap spacing) when it doesn't fit. */}
                   <div class="lh-sm mb-1 d-flex flex-wrap align-items-baseline column-gap-2 row-gap-1">
                     {pageLinks ? (
-                      <a href={`/publications#${pub.id}`} class="fw-semibold">
-                        {pub.title}
-                      </a>
+                      <a
+                        href={`/publications#${pub.id}`}
+                        class="fw-semibold"
+                        dangerouslySetInnerHTML={{ __html: pub.title }}
+                      />
                     ) : pub.url ? (
-                      <a href={pub.url} target="_blank" rel="noopener" class="fw-semibold">
-                        {pub.title}
-                      </a>
+                      <a
+                        href={pub.url}
+                        target="_blank"
+                        rel="noopener"
+                        class="fw-semibold"
+                        dangerouslySetInnerHTML={{ __html: pub.title }}
+                      />
                     ) : (
-                      <span class="fw-semibold">{pub.title}</span>
+                      <span class="fw-semibold" dangerouslySetInnerHTML={{ __html: pub.title }} />
                     )}
                     {pub.note && (
                       <span class="badge bg-secondary text-wrap text-break text-start lh-sm">

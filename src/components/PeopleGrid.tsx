@@ -9,12 +9,37 @@ type Person = {
   bio_short?: string;
   photo?: string;
   tags: string[];
+  affiliation?: string;
+  period?: string;
 };
 
 type Props = {
   people: Person[];
   baseUrl: string;
 };
+
+const VISITOR_ROLE = 'Visiting Researcher';
+
+function VisitorList({ visitors, baseUrl }: { visitors: Person[]; baseUrl: string }) {
+  return (
+    <ul class="list-group list-group-flush">
+      {visitors.map((person) => (
+        <li
+          key={person.id}
+          class="list-group-item px-0 py-2 bg-transparent d-flex flex-column flex-sm-row justify-content-between align-items-sm-baseline gap-1"
+        >
+          <div>
+            <a href={`${baseUrl}/${person.id}`} class="fw-semibold">
+              {person.name}
+            </a>
+            {person.affiliation && <span class="text-muted small"> · {person.affiliation}</span>}
+          </div>
+          {person.period && <span class="text-muted small text-nowrap">{person.period}</span>}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function PeopleGrid({ people, baseUrl }: Props) {
   const [activeRole, setActiveRole] = useState<string | null>(null);
@@ -26,8 +51,11 @@ export default function PeopleGrid({ people, baseUrl }: Props) {
     return true;
   });
 
-  const activeMembers = filtered.filter((p) => p.status !== 'alumni');
-  const alumni = filtered.filter((p) => p.status === 'alumni');
+  const isVisitor = (p: Person) => p.role === VISITOR_ROLE;
+  const activeMembers = filtered.filter((p) => !isVisitor(p) && p.status !== 'alumni');
+  const alumni = filtered.filter((p) => !isVisitor(p) && p.status === 'alumni');
+  const activeVisitors = filtered.filter((p) => isVisitor(p) && p.status !== 'alumni');
+  const pastVisitors = filtered.filter((p) => isVisitor(p) && p.status === 'alumni');
 
   function reset() {
     setActiveRole(null);
@@ -73,16 +101,36 @@ export default function PeopleGrid({ people, baseUrl }: Props) {
         <p class="text-muted">No people match the current filters.</p>
       ) : (
         <div>
-          <h3 class="h6 fw-bold text-muted text-uppercase border-bottom pb-2 mb-3 mt-4">
-            Active team
-          </h3>
-          <PeopleCards people={activeMembers} baseUrl={baseUrl} />
+          {activeMembers.length > 0 && (
+            <div>
+              <h3 class="h6 fw-bold text-muted text-uppercase border-bottom pb-2 mb-3 mt-4">
+                Active team
+              </h3>
+              <PeopleCards people={activeMembers} baseUrl={baseUrl} />
+            </div>
+          )}
           {alumni.length > 0 && (
             <div>
               <h3 class="h6 fw-bold text-muted text-uppercase border-bottom pb-2 mb-3 mt-4">
                 Alumni
               </h3>
               <PeopleCards people={alumni} baseUrl={baseUrl} />
+            </div>
+          )}
+          {activeVisitors.length > 0 && (
+            <div>
+              <h3 class="h6 fw-bold text-muted text-uppercase border-bottom pb-2 mb-2 mt-4">
+                Visitors
+              </h3>
+              <VisitorList visitors={activeVisitors} baseUrl={baseUrl} />
+            </div>
+          )}
+          {pastVisitors.length > 0 && (
+            <div>
+              <h3 class="h6 fw-bold text-muted text-uppercase border-bottom pb-2 mb-2 mt-4">
+                Past visitors
+              </h3>
+              <VisitorList visitors={pastVisitors} baseUrl={baseUrl} />
             </div>
           )}
         </div>

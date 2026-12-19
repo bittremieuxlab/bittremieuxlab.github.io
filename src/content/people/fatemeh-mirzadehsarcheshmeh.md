@@ -28,7 +28,10 @@ links:
 
 # selected_publications: citation keys from src/data/publications.bib
 selected_publications:
-  - 'karimi_improving_2025'
+  - 'ramadasan2026-ophelia'
+  - 'bielow2026-mzqc'
+  - 'mirzadehsarcheshmeh2026-fetal-head-circumference'
+  - 'karimi2025-spleen-segmentation'
 
 education:
   - 'Ph.D. Computer Science, University of Antwerp, 2025–present'
@@ -53,9 +56,4 @@ annotate experimental metadata from scientific literature. The goal is to help r
 find, understand and reuse the vast amounts of proteomics data available in public
 repositories in a more reliable and efficient way.
 
-Outside of research:
-
-- ☕ I love coffee
-- 📚 I enjoy reading books
-- 🎬 I like watching movies and series
-- 🚶‍♀️ I love going for walks
+For more details, see my [personal website](https://fatemehmirzade.github.io/).
